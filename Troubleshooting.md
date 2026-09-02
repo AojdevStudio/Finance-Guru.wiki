@@ -8,6 +8,13 @@ Install `uv`, open a fresh shell, then run:
 uv sync --dev
 ```
 
+## A command cannot find the profile or database
+
+The engine reads private files from `FIN_GURU_DATA_ROOT` when set, and
+otherwise from the current working directory. Run data commands from your
+instance directory, or set `FIN_GURU_DATA_ROOT` to the instance root. See
+[[Getting Started]] for instance creation.
+
 ## A direct Python file import fails
 
 Integration modules that use package imports must run in module form:

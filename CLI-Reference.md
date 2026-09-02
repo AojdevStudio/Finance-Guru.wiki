@@ -1,10 +1,15 @@
 # CLI Reference
 
-Run commands from the repository root with `uv run python`. The source-backed
-inventory is maintained in the repository’s
+Run commands from your instance directory in module form, or from the
+repository root by script path. The instance created in [[Getting Started]] is
+a uv project that depends on the engine, so `uv run python -m src.<tool>`
+works there with no extra flags. The source-backed inventory is maintained in
+the repository’s
 [CLI reference](https://github.com/AojdevStudio/Finance-Guru/blob/main/docs/reference/api.md).
 
 ## Analysis examples
+
+These examples use script paths from the repository root:
 
 ```bash
 uv run python src/analysis/risk_metrics_cli.py AAPL --days 252 --benchmark SPY
@@ -33,7 +38,9 @@ uv run python -m src.integrations.simplefin.sync_expenses_db --help
 
 The refresh orchestrator independently runs configured positions,
 transactions, and expense synchronization and returns a nonzero outcome for a
-partial error. See [[Architecture and Data Flow]] before connecting accounts.
+partial error. Run it from your instance directory so it reads the instance
+`.env` and `snaptrade-accounts.yaml` and writes `family_office.db` under the
+instance root. See [[Architecture and Data Flow]] before connecting accounts.
 
 ## Known command limitations
 

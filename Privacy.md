@@ -1,7 +1,8 @@
 # Privacy
 
 Finance Guru is designed around local handling of sensitive financial data.
-The working database, `family_office.db`, is gitignored and must remain local.
+Private files live in an instance directory outside the repository checkout,
+and the working database, `family_office.db`, sits under that instance root.
 
 ## Keep private
 
@@ -12,10 +13,16 @@ Do not commit or publish:
 - local filesystem paths that disclose personal data
 - generated analysis artifacts containing personal financial information
 
+Tracked repository files describe behavior and never carry household values.
+When documentation needs financial evidence, write it as a ratio, percentage,
+or round scenario value rather than a real amount.
+
 ## Configure integrations safely
 
-SnapTrade and SimpleFIN values belong in local configuration only. Follow the
-repository’s [configuration reference](https://github.com/AojdevStudio/Finance-Guru/blob/main/docs/setup/api-keys.md), and inspect diffs before every
+SnapTrade and SimpleFIN values belong in the instance `.env` only. The
+SnapTrade account-routing file, `snaptrade-accounts.yaml`, also stays under
+the instance root. Follow the repository’s
+[configuration reference](https://github.com/AojdevStudio/Finance-Guru/blob/main/docs/setup/api-keys.md), and inspect diffs before every
 commit.
 
 ## Public documentation boundary
